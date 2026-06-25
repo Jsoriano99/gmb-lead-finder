@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Martínez Immigration Law",
+    "category": "Immigration attorney",
+    "categories": ["Immigration attorney", "Law firm", "Legal services"],
+    "is_claimed": true,
+    "review_count": 85,
+    "review_rating": 4.7,
+    "images": [
+      "https://lh5.googleusercontent.com/p/AF1QipM01",
+      "https://lh5.googleusercontent.com/p/AF1QipM02",
+      "https://lh5.googleusercontent.com/p/AF1QipM03",
+      "https://lh5.googleusercontent.com/p/AF1QipM04",
+      "https://lh5.googleusercontent.com/p/AF1QipM05",
+      "https://lh5.googleusercontent.com/p/AF1QipM06",
+      "https://lh5.googleusercontent.com/p/AF1QipM07",
+      "https://lh5.googleusercontent.com/p/AF1QipM08",
+      "https://lh5.googleusercontent.com/p/AF1QipM09",
+      "https://lh5.googleusercontent.com/p/AF1QipM10",
+      "https://lh5.googleusercontent.com/p/AF1QipM11",
+      "https://lh5.googleusercontent.com/p/AF1QipM12",
+      "https://lh5.googleusercontent.com/p/AF1QipM13",
+      "https://lh5.googleusercontent.com/p/AF1QipM14",
+      "https://lh5.googleusercontent.com/p/AF1QipM15"
+    ],
+    "web_site": "https://martinezlaw.com",
+    "phone": "+1-555-0100",
+    "address": "123 Main St, Miami, FL 33101",
+    "complete_address": {
+      "street": "123 Main St",
+      "city": "Miami",
+      "state": "FL",
+      "postal_code": "33101",
+      "country": "US"
+    },
+    "digital_presence": {
+      "has_structured_data": true,
+      "has_ssl": true,
+      "has_analytics": true,
+      "cms_detected": true,
+      "social_platforms_count": 3
+    },
+    "owner_response_stats": {
+      "response_rate": 0.85,
+      "total_responses": 72,
+      "total_reviews_analyzed": 85
+    },
+    "place_id": "ChIJ1234567890",
+    "link": "https://maps.google.com/?cid=1234567890",
+    "status": "OPERATIONAL",
+    "description": "Immigration law firm with 20+ years of experience"
+  },
+  {
+    "title": "Bufete García",
+    "category": "Law firm",
+    "categories": ["Law firm"],
+    "is_claimed": false,
+    "review_count": 3,
+    "review_rating": 2.5,
+    "images": [
+      "https://lh5.googleusercontent.com/p/AF1QipBG01",
+      "https://lh5.googleusercontent.com/p/AF1QipBG02"
+    ],
+    "web_site": "https://garciabufete.com",
+    "phone": "+52-555-0200",
+    "address": "Av. Reforma 200, CDMX",
+    "digital_presence": {
+      "has_structured_data": false
+    },
+    "owner_response_stats": null,
+    "place_id": "ChIJ0987654321",
+    "status": "OPERATIONAL"
+  },
+  {
+    "title": "López Abogados de Extranjería",
+    "category": "Immigration attorney",
+    "categories": ["Immigration attorney"],
+    "is_claimed": true,
+    "review_count": 12,
+    "review_rating": 4.2,
+    "images": [
+      "https://lh5.googleusercontent.com/p/AF1QipLA01",
+      "https://lh5.googleusercontent.com/p/AF1QipLA02",
+      "https://lh5.googleusercontent.com/p/AF1QipLA03",
+      "https://lh5.googleusercontent.com/p/AF1QipLA04",
+      "https://lh5.googleusercontent.com/p/AF1QipLA05"
+    ],
+    "web_site": "https://lopezlegal.es",
+    "phone": "+34-555-0300",
+    "address": "Calle Gran Vía 45, Madrid",
+    "digital_presence": {
+      "has_structured_data": false,
+      "has_ssl": true
+    },
+    "owner_response_stats": {
+      "response_rate": 0.2,
+      "total_responses": 2,
+      "total_reviews_analyzed": 10
+    },
+    "place_id": "ChIJ5555555555",
+    "status": "OPERATIONAL"
+  },
+  {
+    "title": "Abogados sin Fronteras",
+    "category": "Immigration attorney",
+    "categories": ["Immigration attorney", "Legal services"],
+    "is_claimed": true,
+    "review_count": 30,
+    "review_rating": 4.5,
+    "images": [
+      "https://lh5.googleusercontent.com/p/AF1QipASF01",
+      "https://lh5.googleusercontent.com/p/AF1QipASF02",
+      "https://lh5.googleusercontent.com/p/AF1QipASF03",
+      "https://lh5.googleusercontent.com/p/AF1QipASF04",
+      "https://lh5.googleusercontent.com/p/AF1QipASF05",
+      "https://lh5.googleusercontent.com/p/AF1QipASF06",
+      "https://lh5.googleusercontent.com/p/AF1QipASF07",
+      "https://lh5.googleusercontent.com/p/AF1QipASF08"
+    ],
+    "web_site": null,
+    "phone": "+34-555-0400",
+    "address": "Calle Mayor 10, Madrid",
+    "complete_address": {
+      "street": "Calle Mayor 10",
+      "city": "Madrid",
+      "postal_code": "28013",
+      "country": "ES"
+    },
+    "digital_presence": null,
+    "owner_response_stats": {
+      "response_rate": 0.7,
+      "total_responses": 21,
+      "total_reviews_analyzed": 30
+    },
+    "place_id": "ChIJ9999999999",
+    "link": "https://maps.google.com/?cid=9999999999",
+    "status": "OPERATIONAL",
+    "description": "Immigration legal services for families and businesses"
+  }
+]
