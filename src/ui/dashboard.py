@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 import src.config as cfg
@@ -93,47 +94,21 @@ def render_summary(df: pd.DataFrame) -> None:
     if pie_df.empty:
         return
 
-    try:
-        import plotly.express as px
-
-        fig = px.pie(
-            pie_df,
-            values="Cantidad",
-            names="Nivel",
-            color="Nivel",
-            color_discrete_map={
-                "🔴 Descartado": _COLOR_RED_DARK,
-                "🟡 Mejorable": _COLOR_YELLOW_DARK,
-                "🟢 Optimizada": _COLOR_GREEN_DARK,
-            },
-            title="Distribución de clasificación",
-        )
-        fig.update_traces(textinfo="label+percent", textfont_size=13)
-        fig.update_layout(margin=dict(t=40, b=0, l=0, r=0), height=380)
-        st.plotly_chart(fig, use_container_width=True)
-    except ImportError:
-        # Fallback: matplotlib
-        import matplotlib.pyplot as plt
-
-        fig, ax = plt.subplots(figsize=(5, 4))
-        colors = [_COLOR_RED_DARK, _COLOR_YELLOW_DARK, _COLOR_GREEN_DARK]
-        labels = pie_df["Nivel"].tolist()
-        sizes = pie_df["Cantidad"].tolist()
-        wedges, _, autotexts = ax.pie(
-            sizes,
-            labels=None,
-            colors=colors,
-            autopct="%1.1f%%",
-            startangle=90,
-            pctdistance=0.75,
-        )
-        for t in autotexts:
-            t.set_fontsize(10)
-            t.set_color("white")
-            t.set_weight("bold")
-        ax.legend(wedges, labels, loc="lower center", ncol=3, fontsize=9)
-        ax.set_title("Distribución de clasificación", fontsize=13)
-        st.pyplot(fig)
+    fig = px.pie(
+        pie_df,
+        values="Cantidad",
+        names="Nivel",
+        color="Nivel",
+        color_discrete_map={
+            "🔴 Descartado": _COLOR_RED_DARK,
+            "🟡 Mejorable": _COLOR_YELLOW_DARK,
+            "🟢 Optimizada": _COLOR_GREEN_DARK,
+        },
+        title="Distribución de clasificación",
+    )
+    fig.update_traces(textinfo="label+percent", textfont_size=13)
+    fig.update_layout(margin=dict(t=40, b=0, l=0, r=0), height=380)
+    st.plotly_chart(fig, use_container_width=True)
 
 
 def render_filterable_table(df: pd.DataFrame) -> pd.DataFrame:
@@ -152,7 +127,7 @@ def render_filterable_table(df: pd.DataFrame) -> pd.DataFrame:
     # ── Filtro de texto ─────────────────────────────────────────────────────
     search = st.sidebar.text_input(
         "Buscar por título",
-        placeholder="Escribí para filtrar…",
+        placeholder="Escribe para filtrar…",
         key="table_search",
     )
 
@@ -322,145 +297,8 @@ def render_detail(listing, result) -> None:
                         pct,
                         text=f"{criterion}: {points:.0f} pts",
                     )
-
-            # ── Enrich button (only 🟡) ─────────────────────────────────
-            if level == "🟡":
-                st.markdown("---")
-                if st.button("🔍 Enriquecer con web scraping", key="enrich_detail"):
-                    st.info(
-                        "El enriquecimiento se ejecutará en segundo plano. "
-                        "Consultá la pestaña de exportación para ver los resultados."
-                    )
-                    # Placeholder — real enrichment would be wired in main.py
         else:
             st.caption("Sin score — no pasó los filtros N1.")
-
-
-def render_config() -> dict[str, Any]:
-    """Configuración: selector de rubro, sliders de thresholds y pesos.
-
-    Returns:
-        Diccionario con ``rubric``, ``score_threshold_yellow``, y ``weights``.
-    """
-    st.subheader("⚙️ Ajustes de clasificación")
-
-    # ── Rubric selector ─────────────────────────────────────────────────────
-    rubric = st.selectbox(
-        "Rubro",
-        ["Inmigración", "Genérico"],
-        key="config_rubric",
-    )
-
-    st.markdown("---")
-
-    # ── Thresholds ──────────────────────────────────────────────────────────
-    st.markdown("#### Umbrales")
-    threshold = st.slider(
-        "Score threshold 🟡 → 🟢",
-        min_value=0,
-        max_value=100,
-        value=cfg.SCORE_THRESHOLD_YELLOW,
-        step=5,
-        help="Puntaje mínimo para que una ficha se considere 🟢 OPTIMIZADA.",
-        key="cfg_score_threshold",
-    )
-
-    st.markdown("---")
-
-    # ── Criterion weights ───────────────────────────────────────────────────
-    st.markdown("#### Pesos de criterios N2")
-    st.caption("Los pesos determinan cuántos puntos aporta cada criterio al score total.")
-
-    col_a, col_b = st.columns(2)
-    with col_a:
-        w_reviews = st.slider(
-            "Reviews",
-            0, 50,
-            value=cfg.WEIGHT_REVIEWS,
-            step=5,
-            key="cfg_w_reviews",
-        )
-        w_response = st.slider(
-            "Response Rate",
-            0, 50,
-            value=cfg.WEIGHT_RESPONSE_RATE,
-            step=5,
-            key="cfg_w_response",
-        )
-        w_photos = st.slider(
-            "Photos",
-            0, 50,
-            value=cfg.WEIGHT_PHOTOS,
-            step=5,
-            key="cfg_w_photos",
-        )
-        w_schema = st.slider(
-            "Schema",
-            0, 50,
-            value=cfg.WEIGHT_SCHEMA,
-            step=5,
-            key="cfg_w_schema",
-        )
-    with col_b:
-        w_address = st.slider(
-            "Address",
-            0, 50,
-            value=cfg.WEIGHT_ADDRESS,
-            step=5,
-            key="cfg_w_address",
-        )
-        w_cms = st.slider(
-            "CMS / Analytics",
-            0, 50,
-            value=cfg.WEIGHT_CMS_ANALYTICS,
-            step=5,
-            key="cfg_w_cms",
-        )
-        w_social = st.slider(
-            "Social",
-            0, 50,
-            value=cfg.WEIGHT_SOCIAL,
-            step=5,
-            key="cfg_w_social",
-        )
-
-    # ── Weight sum indicator ────────────────────────────────────────────────
-    total_weight = (
-        w_reviews
-        + w_response
-        + w_photos
-        + w_schema
-        + w_address
-        + w_cms
-        + w_social
-    )
-    if total_weight != 100:
-        st.warning(
-            f"⚠️ La suma de pesos es {total_weight}, no 100. "
-            f"El score total puede exceder 100 o no alcanzarlo."
-        )
-    else:
-        st.success("✅ Pesos balanceados — suma 100.")
-
-    # ── Restore defaults ────────────────────────────────────────────────────
-    st.markdown("---")
-    if st.button("🔄 Restaurar defaults", key="restore_defaults"):
-        _reset_config_keys()
-        st.rerun()
-
-    return {
-        "rubric": rubric,
-        "score_threshold_yellow": threshold,
-        "weights": {
-            "reviews": w_reviews,
-            "response_rate": w_response,
-            "photos": w_photos,
-            "schema": w_schema,
-            "address": w_address,
-            "cms_analytics": w_cms,
-            "social": w_social,
-        },
-    }
 
 
 # ── Internal helpers ───────────────────────────────────────────────────────────
@@ -488,19 +326,3 @@ def _criterion_max(name: str) -> float:
         "social": float(cfg.WEIGHT_SOCIAL),
     }
     return mapping.get(name, 25.0)
-
-
-def _reset_config_keys() -> None:
-    """Delete config-related session-state keys so sliders re-init from cfg defaults."""
-    config_keys = [
-        "cfg_score_threshold",
-        "cfg_w_reviews",
-        "cfg_w_response",
-        "cfg_w_photos",
-        "cfg_w_schema",
-        "cfg_w_address",
-        "cfg_w_cms",
-        "cfg_w_social",
-    ]
-    for key in config_keys:
-        st.session_state.pop(key, None)

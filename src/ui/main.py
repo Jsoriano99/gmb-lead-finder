@@ -4,7 +4,7 @@ Run with::
 
     streamlit run src/ui/main.py
 
-from the project root directory (``gmb-leads-tool/``).
+from the project root directory (``gmb-lead-finder/``).
 """
 
 from __future__ import annotations
@@ -28,7 +28,6 @@ from src.parser import parse_apify_data
 from src.rules.generic import GenericRules
 from src.rules.immigration import ImmigrationRules
 from src.ui.dashboard import (
-    render_config,
     render_detail,
     render_filterable_table,
     render_summary,
@@ -71,17 +70,17 @@ def _render_welcome() -> None:
     """Show welcome screen when no file is uploaded."""
     st.markdown(
         """
-        ## 🏢 GMB Leads Tool
+        ## 🏢 GMB Lead Finder
 
-        Cargá un archivo **JSON exportado desde Apify Web Harvester**
+        Carga un archivo **JSON exportado desde Apify Web Harvester**
         para clasificar fichas de Google My Business.
 
         ### ¿Cómo funciona?
 
-        1. **Cargá** el JSON en la barra lateral
-        2. **Seleccioná** el rubro (Inmigración o Genérico)
-        3. **Revisá** el resumen, la tabla y los detalles
-        4. **Exportá** los resultados en CSV o Excel
+        1. **Carga** el JSON en la barra lateral
+        2. **Selecciona** el sector (Inmigración o Genérico)
+        3. **Revisa** el resumen, la tabla y los detalles
+        4. **Exporta** los resultados en CSV o Excel
 
         ### Niveles de clasificación
 
@@ -106,12 +105,12 @@ def _render_sidebar_upload() -> tuple[str, bytes | None]:
         uploaded_file = st.file_uploader(
             "JSON de Apify",
             type=["json"],
-            help="Arrastrá o seleccioná el archivo JSON exportado por Apify.",
+            help="Arrastra o selecciona el archivo JSON exportado por Apify.",
         )
 
         st.header("⚙️ Configuración")
         rubric = st.selectbox(
-            "Rubro",
+            "Sector",
             ["Inmigración", "Genérico"],
             key="sidebar_rubric",
         )
@@ -131,12 +130,12 @@ def _render_sidebar_upload() -> tuple[str, bytes | None]:
 def main() -> None:
     """Streamlit entry point."""
     st.set_page_config(
-        page_title="GMB Leads Tool",
+        page_title="GMB Lead Finder",
         page_icon="🏢",
         layout="wide",
     )
 
-    st.title("🏢 GMB Leads Tool")
+    st.title("🏢 GMB Lead Finder")
     st.markdown("Clasifica fichas de Google My Business en 🔴🟡🟢")
 
     rubric, file_bytes = _render_sidebar_upload()
@@ -149,7 +148,7 @@ def main() -> None:
     try:
         raw_data = _cached_parse(file_bytes)
     except json.JSONDecodeError:
-        st.error("❌ El archivo no es un JSON válido. Verificá el formato.")
+        st.error("❌ El archivo no es un JSON válido. Comprueba el formato.")
         return
 
     try:
@@ -172,7 +171,7 @@ def main() -> None:
                 st.markdown(f"- **#{err['index']}** «{err['title']}»: {issues}")
 
     if not valid_listings:
-        st.error("❌ Ninguna ficha pasó la validación. Revisá el archivo de entrada.")
+        st.error("❌ Ninguna ficha pasó la validación. Revisa el archivo de entrada.")
         return
 
     # ── Classify ─────────────────────────────────────────────────────────────
@@ -211,7 +210,7 @@ def main() -> None:
         st.markdown("### Detalle de ficha")
 
         if filtered_df.empty:
-            st.info("Seleccioná fichas en la pestaña **Tabla** para ver el detalle.")
+            st.info("Selecciona fichas en la pestaña **Tabla** para ver el detalle.")
         else:
             titles = filtered_df["Title"].tolist()
             selected_title = st.selectbox(
@@ -328,12 +327,6 @@ def main() -> None:
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 use_container_width=True,
             )
-
-        # Also show a config section in the export tab for convenience
-        st.markdown("---")
-        with st.expander("⚙️ Ajustes de clasificación"):
-            config = render_config()
-            st.json(config)
 
 
 if __name__ == "__main__":

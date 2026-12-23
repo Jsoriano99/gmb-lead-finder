@@ -82,7 +82,7 @@ def parse_apify_data(data: list[dict[str, Any]]) -> list[GmbListing]:
     if not listings:
         raise ValueError(
             f"Ninguno de los {len(data)} registros pasó la validación. "
-            f"Verificá que el JSON sea una exportación de Apify Web Harvester."
+            f"Comprueba que el JSON sea una exportación de Apify Web Harvester."
         )
 
     logger.info("Parse completado: %d válidos, %d omitidos.", len(listings), skipped)
